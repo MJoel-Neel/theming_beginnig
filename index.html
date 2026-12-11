@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODE SOMBRE / CLAIR</title>
+    <style>
+        body {
+            font-family: Arial;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .dark {
+            background: #1e1e1e;
+            color: white;
+        }
+
+        button {
+            margin: 20px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <button id="themeBtn">Changer de thème</button>
+
+    <h1>Hello Joel</h1>
+    <p>Voici un texte pour tester le mode sombre.</p>
+
+
+    <script>
+        const btn = document.getElementById("themeBtn");
+
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark");
+        }
+
+        btn.addEventListener("click", () => {
+            document.body.classList.toggle("dark");
+
+            if (document.body.classList.contains("dark")) {
+                localStorage.setItem("theme", "dark");
+            } else {
+                localStorage.setItem("theme", "light");
+            }
+        });
+    </script>
+</body>
+
+</html>
