@@ -1,53 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MODE SOMBRE / CLAIR</title>
-    <style>
-        body {
-            font-family: Arial;
-            transition: background 0.3s, color 0.3s;
-        }
 
-        .dark {
-            background: #1e1e1e;
-            color: white;
-        }
+    <title>Démo – Basculement de thème sombre/clair</title>
+    <meta name="description"
+        content="Démonstration pédagogique d'un basculement de thème sombre/clair en HTML, CSS et JavaScript, avec mémorisation de la préférence utilisateur.">
 
-        button {
-            margin: 20px;
-            padding: 10px 20px;
-            cursor: pointer;
-        }
-    </style>
+    <!-- Open Graph -->
+    <meta property="og:title" content="Démo – Basculement de thème sombre/clair">
+    <meta property="og:description"
+        content="Démonstration pédagogique d'un basculement de thème sombre/clair avec mémorisation de la préférence utilisateur.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.com/MJoel-Neel/theming_beginnig">
+
+    <!-- Favicon temporaire (remplaçable par un .ico ou un .png) -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
-    <button id="themeBtn">Changer de thème</button>
+    <header class="header">
+        <button id="themeBtn" type="button" aria-pressed="false" aria-label="Passer au thème sombre">
+            <span class="icon" aria-hidden="true">
+                <span class="icon-sun">☀️</span>
+                <span class="icon-moon">🌙</span>
+            </span>
+            <span class="label">Thème sombre</span>
+        </button>
+    </header>
 
-    <h1>Hello Joel</h1>
-    <p>Voici un texte pour tester le mode sombre.</p>
+    <main class="container">
+        <h1>Hello Toi</h1>
+        <p class="lead">
+            Voici une démonstration du basculement entre thème clair et thème sombre.
+            Votre préférence est automatiquement mémorisée pour votre prochaine visite.
+        </p>
 
+        <p id="themeStatus" class="status" aria-live="polite">Thème actuel : clair</p>
 
-    <script>
-        const btn = document.getElementById("themeBtn");
+        <section class="cards" aria-label="Fonctionnalités">
+            <article class="card">
+                <h2>Mémorisation</h2>
+                <p>Le thème choisi est sauvegardé via <code>localStorage</code>.</p>
+            </article>
+            <article class="card">
+                <h2>Préférence système</h2>
+                <p>Au premier chargement, la préférence système est détectée via <code>prefers-color-scheme</code>.</p>
+            </article>
+            <article class="card">
+                <h2>Accessibilité</h2>
+                <p>Le bouton est utilisable au clavier et annonce son état via <code>aria-pressed</code>.</p>
+            </article>
+        </section>
 
-        if (localStorage.getItem("theme") === "dark") {
-            document.body.classList.add("dark");
-        }
+        <section class="form-demo" aria-label="Démonstration d'éléments interactifs">
+            <h2>Éléments interactifs</h2>
+            <label for="demoInput">Champ de démonstration</label>
+            <input type="text" id="demoInput" placeholder="Tapez quelque chose…">
+            
+            <!-- J'ai ajouté un ID à ce bouton -->
+            <button type="button" class="secondary" id="demoActionBtn">Bouton secondaire</button>
+            
+            <!-- Ce paragraphe affichera le résultat de l'action -->
+            <p id="demoOutput" class="output-message" aria-live="polite"></p>
+        </section>
+    </main>
 
-        btn.addEventListener("click", () => {
-            document.body.classList.toggle("dark");
-
-            if (document.body.classList.contains("dark")) {
-                localStorage.setItem("theme", "dark");
-            } else {
-                localStorage.setItem("theme", "light");
-            }
-        });
-    </script>
+    <footer class="footer">
+        <p>&copy; 2026 – Projet de démonstration <code>theming_beginnig</code></p>
+    </footer>
 </body>
 
 </html>

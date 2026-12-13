@@ -1,0 +1,285 @@
+/* --- Reset léger --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* --- Variables de thème (mode clair par défaut) --- */
+:root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #555555;
+    --card-bg: #f5f5f5;
+    --card-border: #e0e0e0;
+    --accent: #0066cc;
+    --accent-fg: #ffffff;
+    --focus: var(--accent);
+    --transition: 0.3s ease;
+}
+
+/* --- Mode sombre --- */
+body.dark {
+    --bg: #1e1e1e;
+    --fg: #f0f0f0;
+    --muted: #b0b0b0;
+    --card-bg: #2a2a2a;
+    --card-border: #3a3a3a;
+    --accent: #4da3ff;
+    --accent-fg: #0a0a0a;
+}
+
+/* --- Base --- */
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+                 "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+/* Transitions de couleurs sur tous les enfants (amélioration 9) */
+body * {
+    transition: background-color var(--transition),
+                color var(--transition),
+                border-color var(--transition);
+}
+
+/* --- Header --- */
+.header {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1rem 1.5rem;
+}
+
+/* --- Bouton de thème --- */
+button {
+    font: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-fg);
+    transition: background-color var(--transition),
+                color var(--transition),
+                border-color var(--transition),
+                transform 0.1s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Focus visible au clavier (amélioration 3) */
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+button.secondary {
+    background: transparent;
+    color: var(--fg);
+    border-color: var(--card-border);
+}
+
+button.secondary:hover {
+    background: var(--card-bg);
+}
+
+/* --- Icônes soleil / lune --- */
+.icon {
+    position: relative;
+    display: inline-block;
+    width: 1.2em;
+    height: 1.2em;
+    flex-shrink: 0;
+}
+
+.icon > span {
+    position: absolute;
+    inset: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: opacity var(--transition), transform var(--transition);
+}
+
+.icon-sun {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.7);
+}
+
+.icon-moon {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+}
+
+body.dark .icon-sun {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+}
+
+body.dark .icon-moon {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.7);
+}
+
+/* --- Conteneur principal --- */
+.container {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 2rem;
+    flex: 1;
+}
+
+h1 {
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    margin-bottom: 0.5rem;
+}
+
+h2 {
+    font-size: 1.1rem;
+    margin-top: 0;
+}
+
+.lead {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-top: 0;
+}
+
+/* --- Statut du thème --- */
+.status {
+    display: inline-block;
+    font-size: 0.9rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--muted);
+}
+
+/* --- Cartes --- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+}
+
+.card p {
+    margin-bottom: 0;
+    color: var(--muted);
+}
+
+/* --- Code inline --- */
+code {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* --- Formulaire de démo --- */
+.form-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.form-demo label {
+    font-weight: 600;
+}
+
+.form-demo input {
+    font: inherit;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--fg);
+}
+
+.form-demo button {
+    align-self: flex-start;
+    margin-top: 0.25rem;
+}
+
+/* --- Footer --- */
+.footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+    border-top: 1px solid var(--card-border);
+}
+
+/* --- Message de retour du bouton secondaire --- */
+.output-message {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--muted);
+    min-height: 1.5em; /* Évite que la page saute quand le texte apparaît */
+}
+
+/* --- Responsive (amélioration 20) --- */
+@media (max-width: 480px) {
+    .header {
+        padding: 0.75rem;
+    }
+
+    .container {
+        padding: 0.75rem 1rem 1.5rem;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    button {
+        padding: 0.55rem 0.9rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* --- Respect de prefers-reduced-motion --- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

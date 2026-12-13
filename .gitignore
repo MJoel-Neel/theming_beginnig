@@ -1,0 +1,52 @@
+# --- Système d'exploitation ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# --- Éditeurs / IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# --- Logs ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Dépendances (si évolution future) ---
+node_modules/
+bower_components/
+
+# --- Build / dist ---
+dist/
+build/
+*.min.js
+*.min.css
+
+# --- Variables d'environnement ---
+.env
+.env.local
+.env.*.local
+
+# --- Cache ---
+.cache/
+.parcel-cache/
+.nyc_output/
+
+# --- Fichiers temporaires ---
+*.tmp
+*.bak
